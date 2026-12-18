@@ -1,0 +1,167 @@
+import db from "../../database/index.js";
+
+export const getAllProduct = ()=>{
+     const products =  db.products
+     return products
+}
+
+export const getProductById = (id)=>{
+     const products = db.products.find((p)=>p.id ===Number(id))
+     if (!products) {
+    return null;
+    }
+    return products
+}
+
+export const createProducts = (data)=>{
+    const { name, price } = data ?? {};
+    if (typeof name !== "string" || !name.trim() || typeof price !== "number" || !Number.isFinite(price) || price < 0) {
+      return null;
+    }
+    const id = Math.max(0, ...db.products.map(item => item.id)) + 1;
+
+    const product = {
+        ...data,
+        id
+    };
+
+    db.products.push(product);
+
+    return product;
+}
+
+export const updateProductById = (id , newData )=>{
+  const product = db.products.find((item)=>item.id ===Number(id));
+  if (!product) {
+    return null;
+  }
+  Object.assign(product,newData)
+  return product;
+}
+
+export const deleteProductById = (id)=>{
+
+ const data = db.products.findIndex((item) =>item.id ===Number(id))
+ if(data===-1){
+     return null
+ }
+ const newData = db.products.splice(data,1)[0]
+ return newData
+}
+
+export const updateProductNameById =(id , newName)=>{
+     const  data = db.products.find((item)=>item.id ==Number(id))
+     if(!data){
+          return null
+     }
+    data.name = newName;
+    return data
+}
+
+export const getTotalNumberOfProduct = ()=>{
+  const data = db.products.length
+  return data
+}
+
+export const getProductName = () =>{
+  const data = db.products.map((item) => item.name)
+  return data
+}
+
+export const getAllActiveProducts = () =>{
+  const data = db.products.filter((item)=> item.isActive===true)
+  if (data.length === 0) {
+    return null;
+  }
+  return data
+}
+
+export const getAllInactiveProducts = () =>{
+
+  const data = db.products.filter((item)=> item.isActive!=true)
+  if (data.length === 0) {
+    return null;
+  }
+  return data
+}
+
+export const getAllInStockProduct = ()=>{
+  const data = db.products.filter((item)=>item.stock>0)
+  if(data.length===0){
+    return null
+  }
+  return data
+}
+
+export const getAllOutOfStockProduct = ()=>{
+  const data = db.products.filter((item)=>item.stock===0)
+   if(data.length===0){
+    return null
+  }
+  return data
+
+}
+
+export const getUniqueBrand = ()=>{
+  const data = [...new Set(db.products.map((item)=>item.brand))]
+  if(data.length===0){
+    return null
+  }
+  return data
+
+}
+
+export const searchProductByName = (name)=>{
+  const data = db.products.filter((item)=>item.name.toLowerCase().includes(name.toLowerCase()))
+  if(data.length===0){
+    return null
+  }
+  return data
+}
+
+export const getPriceByRange = (min,max)=>{
+  const data = db.products.filter((item)=>Number(item.price) >=Number(min) && Number(item.price)<= Number(max))
+
+   if(data.length===0){
+    return null
+  }
+  return data
+
+}
+
+export const getAllProductsOfACategory = (category)=>{
+
+  const data = db.products.filter((item)=>item.category.toLowerCase()===category.toLowerCase())
+    if(data.length===0){
+    return null
+  }
+  return data
+
+}
+
+export const getAllProductBelowThreshold = (threshold)=>{
+  const data = db.products.filter((item)=>item.stock<=threshold)
+   if(data.length===0){
+    return null
+  }
+  return data
+}
+
+export const getAllProductByTag = (tags)=>{
+   const data = db.products.filter(item =>
+        (item.tags ?? [])
+            .map(tag => tag.toLowerCase())
+            .includes(tags.toLowerCase())
+    );
+     if(data.length===0){
+    return null
+  }
+  return data
+}
+
+export const checkProductExist = (id)=>{
+
+  const data = db.products.some((item)=>Number(item.id)===Number(id))
+  return data
+
+}

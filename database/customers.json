@@ -1,0 +1,83 @@
+[
+  {
+    "id": 201,
+    "name": "Rahul Sharma",
+    "email": "rahul@example.com",
+    "city": "Delhi",
+    "membership": "gold",
+    "wallet": 5000,
+    "isActive": true,
+    "address": {
+      "city": "Delhi",
+      "pincode": "110001"
+    },
+    "wishlist": [
+      1,
+      5,
+      6
+    ]
+  },
+  {
+    "id": 202,
+    "name": "Priya Singh",
+    "email": "priya@example.com",
+    "city": "Mumbai",
+    "membership": "silver",
+    "wallet": 2000,
+    "isActive": true,
+    "address": {
+      "city": "Mumbai",
+      "pincode": "400001"
+    },
+    "wishlist": [
+      2,
+      3
+    ]
+  },
+  {
+    "id": 203,
+    "name": "Aman Verma",
+    "email": "aman@example.com",
+    "city": "Delhi",
+    "membership": "platinum",
+    "wallet": 10000,
+    "isActive": true,
+    "address": {
+      "city": "Delhi",
+      "pincode": "110002"
+    },
+    "wishlist": [
+      1,
+      2,
+      6
+    ]
+  },
+  {
+    "id": 204,
+    "name": "Neha Gupta",
+    "email": "neha@example.com",
+    "city": "Patna",
+    "membership": "silver",
+    "wallet": 0,
+    "isActive": false,
+    "address": null,
+    "wishlist": [
+      5,
+      8
+    ]
+  },
+  {
+    "id": 205,
+    "name": "Rohit Kumar",
+    "email": "rohit@example.com",
+    "city": "Gurugram",
+    "membership": "gold",
+    "wallet": 3000,
+    "isActive": true,
+    "address": {
+      "city": "Gurugram",
+      "pincode": "122001"
+    },
+    "wishlist": []
+  }
+]

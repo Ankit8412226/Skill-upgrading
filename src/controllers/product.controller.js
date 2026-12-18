@@ -1,0 +1,309 @@
+import * as ProductService from "../services/products.service.js";
+
+export const getAllProduct = (req,res)=>{
+  const data = ProductService.getAllProduct()
+  return res.status(200).json({
+    success:true,
+    message:"Products fetched successfully",
+    data:data
+  })
+}
+
+export const createProduct = (req,res)=>{
+  const product = req.body;
+  const data = ProductService.createProducts(product)
+  if(!data){
+    return res.status(400).json({
+      success:false,
+      message:"Invalid product data (name and price are required)"
+    })
+  }
+  return res.status(201).json({
+    success:true,
+    message:'product created successfully',
+    data:data
+  })
+
+}
+export const deleteProductById = (req,res)=>{
+  const {id} = req.params
+
+   const data = ProductService.deleteProductById(id);
+   if(!data){
+    return res.status(404).json({
+      success:false,
+      message:"Product not found"
+    })
+   }
+    return res.status(200).json({
+    success:true,
+    message:'product deleted successfully',
+    data:data
+  })
+
+
+}
+
+export const updateById = (req,res)=>{
+  const { id } = req.params;
+  const  newData = req.body
+
+   const data = ProductService.updateProductById(id , newData)
+
+    if(!data){
+    return res.status(404).json({
+      success:false,
+      message:"Product not found"
+    })
+   }
+    return res.status(200).json({
+    success:true,
+    message:'product updated successfully',
+    data:data
+  })
+
+}
+
+export const getProductById = (req,res)=>{
+  const {id} = req.params
+  const data = ProductService.getProductById(id)
+  if(!data){
+    return res.status(404).json({
+      success:false,
+      message:"Product not found"
+    })
+   }
+    return res.status(200).json({
+    success:true,
+    message:'request is successfully executed',
+    data:data
+  })
+}
+
+export const updateProductName = (req,res)=>{
+  const {id} = req.params
+  const {name}=req.body
+  if (typeof name !== "string" || !name.trim()){
+    return res.status(400).json({
+      success:false,
+      message:"Please give a name"
+    })
+  }
+  const data = ProductService.updateProductNameById(id , name)
+  if(!data){
+    return res.status(404).json({
+      success:false,
+      message:"Product not found"
+    })
+   }
+    return res.status(200).json({
+    success:true,
+    message:'Name is updated successfully',
+    data:data
+  })
+
+}
+
+export const countOfProducts = (req,res)=>{
+  const data = ProductService.getTotalNumberOfProduct()
+  return res.status(200).json({
+    success:true,
+    message:"Total Products are",
+    data:data
+  })
+}
+
+export const getProductName = (req,res)=>{
+  const data = ProductService.getProductName();
+  return res.status(200).json({
+    success:true,
+    message:"Product names fetched successfully",
+    data:data
+  })
+}
+
+export const getAllActiveProducts = (req,res)=>{
+  const data = ProductService.getAllActiveProducts()
+  if(!data){
+    return res.status(404).json({
+      success:false,
+      message:'no active product found'
+    })
+  }
+  return res.status(200).json({
+    success:true,
+    message:"Products whose status is active",
+    data:data
+  })
+}
+
+export const getAllInactiveProducts = (req,res)=>{
+  const data = ProductService.getAllInactiveProducts()
+  if(!data){
+    return res.status(404).json({
+      success:false,
+      message:'no inactive product found'
+    })
+  }
+  return res.status(200).json({
+    success:true,
+    message:"Products whose status is inactive",
+    data:data
+  })
+}
+
+export const getAllInStockProduct = (req,res)=>{
+  const data = ProductService.getAllInStockProduct()
+  if(!data){
+    return res.status(404).json({
+      success:false,
+      message:'no product is in stock'
+    })
+  }
+  return res.status(200).json({
+    success:true,
+    message:"Products which are in stock",
+    data:data
+  })
+}
+
+export const getAllOutOfStockProduct = (req,res)=>{
+  const data = ProductService.getAllOutOfStockProduct()
+  if(!data){
+    return res.status(404).json({
+      success:false,
+      message:'no product is out of stock'
+    })
+  }
+  return res.status(200).json({
+    success:true,
+    message:"Products which are out of stock",
+    data:data
+  })
+}
+
+export const getUniqueBrand = (req,res)=>{
+  const data = ProductService.getUniqueBrand()
+  if(!data){
+    return res.status(404).json({
+      success:false,
+      message:'no brands found'
+    })
+  }
+  return res.status(200).json({
+    success:true,
+    message:"Unique brands fetched successfully",
+    data:data
+  })
+}
+
+export const searchProductByName = (req,res)=>{
+  const {name} = req.query
+  if (typeof name !== "string" || !name.trim()){
+    return res.status(400).json({
+      success:false,
+      message:"Please give a name to search"
+    })
+  }
+  const data = ProductService.searchProductByName(name.trim())
+  if(!data){
+    return res.status(404).json({
+      success:false,
+      message:'no product found with this name'
+    })
+  }
+  return res.status(200).json({
+    success:true,
+    message:"Products found successfully",
+    data:data
+  })
+}
+
+export const getPriceByRange = (req,res)=>{
+  const {min , max} = req.query
+  const minPrice = min === undefined ? 0 : Number(min)
+  const maxPrice = max === undefined ? Infinity : Number(max)
+  if (Number.isNaN(minPrice) || Number.isNaN(maxPrice) || minPrice < 0 || maxPrice < 0 || minPrice > maxPrice){
+    return res.status(400).json({
+      success:false,
+      message:"Please give a valid price range"
+    })
+  }
+  const data = ProductService.getPriceByRange(minPrice , maxPrice)
+  if(!data){
+    return res.status(404).json({
+      success:false,
+      message:'no product found in this price range'
+    })
+  }
+  return res.status(200).json({
+    success:true,
+    message:"Products in price range fetched successfully",
+    data:data
+  })
+}
+
+export const getAllProductsOfACategory = (req,res)=>{
+  const {category} = req.params
+  const data = ProductService.getAllProductsOfACategory(category)
+  if(!data){
+    return res.status(404).json({
+      success:false,
+      message:'no product found in this category'
+    })
+  }
+  return res.status(200).json({
+    success:true,
+    message:"Category products fetched successfully",
+    data:data
+  })
+}
+
+export const getAllProductBelowThreshold = (req,res)=>{
+  const {threshold} = req.query
+  const limit = threshold === undefined ? 5 : Number(threshold)
+  if (Number.isNaN(limit) || limit < 0){
+    return res.status(400).json({
+      success:false,
+      message:"threshold must be a number (0 or more)"
+    })
+  }
+  const data = ProductService.getAllProductBelowThreshold(limit)
+  if(!data){
+    return res.status(404).json({
+      success:false,
+      message:'no low stock product found'
+    })
+  }
+  return res.status(200).json({
+    success:true,
+    message:"Low stock products fetched successfully",
+    data:data
+  })
+}
+
+export const getAllProductByTag = (req,res)=>{
+  const {tag} = req.params
+  const data = ProductService.getAllProductByTag(tag)
+  if(!data){
+    return res.status(404).json({
+      success:false,
+      message:'no product found with this tag'
+    })
+  }
+  return res.status(200).json({
+    success:true,
+    message:"Products fetched successfully",
+    data:data
+  })
+}
+
+export const checkProductExist = (req,res)=>{
+  const {id} = req.params
+  const data = ProductService.checkProductExist(id)
+  return res.status(200).json({
+    success:true,
+    message:"Existence check completed",
+    data:{exists:data}
+  })
+}
