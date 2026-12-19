@@ -30,9 +30,12 @@ router.route('/by-tag/:tag')
 router.route('/exists/:id')
       .get(productcontroller.checkProductExist)
 
+router.route('/products/top-expensive').get(productcontroller.topNexpenciveProduct)
+router.route('/products/top-cheapest').get(productcontroller.topNcheapestProduct)
+
 router.route('/')
       .post(productcontroller.createProduct)
-      .get(productcontroller.getAllProduct)
+      .get(productcontroller.queryProducts)
 router.route('/:id')
        .get(productcontroller.getProductById)
        .put(productcontroller.updateById)

@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "name": "Laptop",
+    "description": "Laptops and notebooks for office, study and gaming",
+    "isActive": true
+  },
+  {
+    "id": 2,
+    "name": "Mobile",
+    "description": "Smartphones and mobile phones",
+    "isActive": true
+  },
+  {
+    "id": 3,
+    "name": "Accessories",
+    "description": "Headphones, mouse, keyboards and other add-ons",
+    "isActive": true
+  },
+  {
+    "id": 4,
+    "name": "Monitor",
+    "description": "Computer monitors and displays",
+    "isActive": true
+  },
+  {
+    "id": 5,
+    "name": "Tablet",
+    "description": "Tablets and e-readers (no products yet)",
+    "isActive": true
+  },
+  {
+    "id": 6,
+    "name": "Smartwatch",
+    "description": "Smartwatches and fitness bands (no products yet)",
+    "isActive": false
+  }
+]

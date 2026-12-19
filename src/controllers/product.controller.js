@@ -307,3 +307,102 @@ export const checkProductExist = (req,res)=>{
     data:{exists:data}
   })
 }
+
+const sortFields = ["id", "name", "brand", "category", "price", "stock", "discount", "createdAt"];
+const allFields = ["id", "name", "brand", "category", "price", "costPrice", "stock", "discount", "supplierId", "isActive", "tags", "specifications", "reviews", "createdAt"];
+
+export const queryProducts = (req, res) => {
+    try {
+        const { page, limit, sort, order, isActive, fields } = req.query;
+
+        if (page !== undefined && (!Number.isInteger(Number(page)) || Number(page) < 1)) {
+            return res.status(400).json({
+                success: false,
+                message: "page must be a whole number greater than 0"
+            });
+        }
+
+        if (limit !== undefined && (!Number.isInteger(Number(limit)) || Number(limit) < 1)) {
+            return res.status(400).json({
+                success: false,
+                message: "limit must be a whole number greater than 0"
+            });
+        }
+
+        if (isActive !== undefined && isActive !== "true" && isActive !== "false") {
+            return res.status(400).json({
+                success: false,
+                message: "isActive must be true or false"
+            });
+        }
+
+        if (sort !== undefined && !sortFields.includes(sort)) {
+            return res.status(400).json({
+                success: false,
+                message: `sort must be one of: ${sortFields.join(", ")}`
+            });
+        }
+
+        if (order !== undefined && order !== "asc" && order !== "desc") {
+            return res.status(400).json({
+                success: false,
+                message: "order must be asc or desc"
+            });
+        }
+
+        if (fields !== undefined && fields.split(",").some(field => !allFields.includes(field.trim()))) {
+            return res.status(400).json({
+                success: false,
+                message: `fields must be from: ${allFields.join(", ")}`
+            });
+        }
+
+        const data = ProductService.queryProducts(req.query);
+
+        return res.status(200).json({
+            success: true,
+            message: "Products fetched successfully",
+            count: data.length,
+            data
+        });
+
+    } catch (error) {
+        return res.status(500).json({
+            success: false,
+            message: error.message
+        });
+    }
+};
+
+export const topNexpenciveProduct = (req,res)=>{
+    const n = req.query;
+    const data = ProductService.topExpensiveProduct(n)
+    if(!data){
+     return  res.status(404).json({
+        status:200,
+        message:'No product found'
+      })
+    }
+   return  res.status(200).json({
+      status:200,
+      message:'Top expencive product is ',
+      data:data
+    })
+
+}
+
+export const topNcheapestProduct = (req,res)=>{
+   const n = req.query;
+    const data = ProductService.topChepeastProduct(n)
+    if(!data){
+      res.status(404).json({
+        status:200,
+        message:'No product found'
+      })
+    }
+    res.status(200).json({
+      status:200,
+      message:'Top Chepeast  product is ',
+      data:data
+    })
+}

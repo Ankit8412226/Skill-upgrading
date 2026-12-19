@@ -3,8 +3,9 @@ import customers from "./customers.json" with { type: "json" };
 import orders from "./orders.json" with { type: "json" };
 import suppliers from "./suppliers.json" with { type: "json" };
 import coupons from "./coupons.json" with { type: "json" };
+import categories from "./categories.json" with { type: "json" };
 
-const db = { products, customers, orders, suppliers, coupons };
+const db = { products, customers, orders, suppliers, coupons, categories };
 
-export { products, customers, orders, suppliers, coupons };
+export { products, customers, orders, suppliers, coupons, categories };
 export default db;
