@@ -7,6 +7,7 @@ Files:
 - `01-days.md`: day by day, exact topics and API count (adds up to 500).
 - `02-mongodb.md`: MongoDB decision and setup (Day 10).
 - `04-api-list-week1.md`: Week 1 ki har API ki detail (method, path, kya karti hai, status codes)
+- `05-file-map.md`: kaun sa code kis file me likhna hai (routes, controller, service), har API ke liye
 - `03-progress-checklist.md`: tick per day, API counter toward 500.
 
 Assumption: you already know SQL/Postgres and TypeScript basics, so they are not scheduled. Tell me if that is wrong.

@@ -30,6 +30,13 @@ router.route('/by-tag/:tag')
 router.route('/exists/:id')
       .get(productcontroller.checkProductExist)
 
+router.route('/stats')
+      .get(productcontroller.productStats)
+router.route('/group-by-category')
+      .get(productcontroller.groupBycategory)
+router.route('/profit-margin')
+      .get(productcontroller.profitMargin)
+
 router.route('/top-expensive').get(productcontroller.topNexpenciveProduct)
 router.route('/top-cheapest').get(productcontroller.topNcheapestProduct)
 

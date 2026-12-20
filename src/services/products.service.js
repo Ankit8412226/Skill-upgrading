@@ -227,4 +227,59 @@ export const topChepeastProduct = (n)=>{
    return data
 }
 
+export const productStats = ()=>{
+  const data = [...getAllProduct()]
+  const  totalProducts = data.length
+  if(totalProducts===0){
+    return null
+  }
+  const avgPrice = data.reduce((sum,item)=>sum+item.price,0)/totalProducts
+  const totalStock = data.reduce((sum,item)=>sum+(item.stock ?? 0),0)
+  const stats = Object.assign({},{totalProducts,avgPrice:Math.round(avgPrice*100)/100,totalStock})
+  return stats
+}
 
+export const groupBycategory  = ()=>{
+  const data = [...getAllProduct()]
+  const groupCount = data.reduce((acc,item)=>{
+    const key = item.category ?? "Uncategorized"
+    acc[key] = (acc[key]??0) +1
+    return acc
+  },{})
+  return groupCount
+}
+
+export const profitMargin = () => {
+    const data = getAllProduct();
+
+    const profit = data.map((item) => ({
+        name: item.name,
+        profit: item.price - item.costPrice,
+        profitMargin: item.price === 0
+            ? null
+            : Number(((item.price - item.costPrice) / item.price * 100).toFixed(2))
+    }));
+
+    return profit;
+};
+
+
+
+const avgRating = (item)=>{
+  const reviews = item.reviews ?? []
+  if(reviews.length === 0){
+    return 0
+  }
+  return reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length
+}
+
+export const topRatedProducts = ()=>{
+  const data = [...getAllProduct()]
+    .sort((a,b)=>avgRating(b)-avgRating(a))
+    .map((item)=>({
+      ...item,
+      avgRating:Number(avgRating(item).toFixed(2)),
+      reviewCount:(item.reviews ?? []).length
+    }))
+  return data
+}

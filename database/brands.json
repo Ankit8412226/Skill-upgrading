@@ -1,0 +1,11 @@
+[
+  { "id": 1, "name": "Apple", "country": "USA", "isActive": true },
+  { "id": 2, "name": "Samsung", "country": "South Korea", "isActive": true },
+  { "id": 3, "name": "Dell", "country": "USA", "isActive": true },
+  { "id": 4, "name": "Sony", "country": "Japan", "isActive": true },
+  { "id": 5, "name": "HP", "country": "USA", "isActive": true },
+  { "id": 6, "name": "Xiaomi", "country": "China", "isActive": true },
+  { "id": 7, "name": "Logitech", "country": "Switzerland", "isActive": true },
+  { "id": 8, "name": "Lenovo", "country": "China", "isActive": true },
+  { "id": 9, "name": "Nokia", "country": "Finland", "isActive": false }
+]

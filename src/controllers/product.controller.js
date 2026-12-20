@@ -420,3 +420,37 @@ export const topNcheapestProduct = (req,res)=>{
       data:data
     })
 }
+
+export const productStats = (req,res)=>{
+    const data = ProductService.productStats()
+    if(!data){
+      return res.status(404).json({
+        success:false,
+        message:'No product found'
+      })
+    }
+    return res.status(200).json({
+      success:true,
+      message:'Product stats fetched successfully',
+      data:data
+    })
+}
+
+export const groupBycategory = (req,res)=>{
+    const data = ProductService.groupBycategory()
+    return res.status(200).json({
+      success:true,
+      message:'Products grouped by category successfully',
+      data:data
+    })
+}
+
+export const profitMargin = (req,res)=>{
+    const data = ProductService.profitMargin()
+    return res.status(200).json({
+      success:true,
+      message:'Profit margin fetched successfully',
+      count:data.length,
+      data:data
+    })
+}
