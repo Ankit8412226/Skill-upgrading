@@ -216,19 +216,13 @@ export const queryProducts = (query) => {
 };
 
 export const topExpensiveProduct = (n) =>{
-   n = Number(n)
-  if(n<3 || Number.isInteger(n)){
-    n=3
-  }
+  n = Number(n)
   const data = [...getAllProduct()].sort((a,b)=>b.price-a.price).slice(0,n)
   return data
 }
 
 export const topChepeastProduct = (n)=>{
   n = Number(n)
-  if(n<3 || Number.isInteger(n)){
-    n=3
-  }
   const data = [...getAllProduct()].sort((a,b)=>a.price-b.price).slice(0,n)
    return data
 }

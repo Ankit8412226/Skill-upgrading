@@ -375,34 +375,48 @@ export const queryProducts = (req, res) => {
 };
 
 export const topNexpenciveProduct = (req,res)=>{
-    const n = req.query;
+    const n = req.query.n === undefined ? 3 : Number(req.query.n)
+    if(!Number.isInteger(n) || n<1){
+      return res.status(400).json({
+        success:false,
+        message:'n must be a whole number greater than 0'
+      })
+    }
     const data = ProductService.topExpensiveProduct(n)
-    if(!data){
-     return  res.status(404).json({
-        status:200,
+    if(data.length===0){
+      return res.status(404).json({
+        success:false,
         message:'No product found'
       })
     }
-   return  res.status(200).json({
-      status:200,
-      message:'Top expencive product is ',
+    return res.status(200).json({
+      success:true,
+      message:'Top expensive products fetched successfully',
+      count:data.length,
       data:data
     })
 
 }
 
 export const topNcheapestProduct = (req,res)=>{
-   const n = req.query;
+    const n = req.query.n === undefined ? 3 : Number(req.query.n)
+    if(!Number.isInteger(n) || n<1){
+      return res.status(400).json({
+        success:false,
+        message:'n must be a whole number greater than 0'
+      })
+    }
     const data = ProductService.topChepeastProduct(n)
-    if(!data){
-      res.status(404).json({
-        status:200,
+    if(data.length===0){
+      return res.status(404).json({
+        success:false,
         message:'No product found'
       })
     }
-    res.status(200).json({
-      status:200,
-      message:'Top Chepeast  product is ',
+    return res.status(200).json({
+      success:true,
+      message:'Top cheapest products fetched successfully',
+      count:data.length,
       data:data
     })
 }
