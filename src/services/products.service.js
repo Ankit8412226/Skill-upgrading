@@ -264,6 +264,27 @@ export const profitMargin = () => {
 };
 
 
+export const inventoryValue = ()=>{
+  const data = [...getAllProduct()].map((item)=>{
+    return {
+    ProductName:item.name,
+    ProductInventoryValue:item.price*(item.stock ?? 0)
+    }
+  })
+
+  if(data.length===0){
+    return {error:"No productFound"}
+  }
+  const totalProdcutValue = data.reduce((acc,item)=>{
+    return  acc +item.ProductInventoryValue
+  },0)
+
+  return {
+  Products:data,
+  TotalInventoryValue:totalProdcutValue
+  }
+}
+
 
 const avgRating = (item)=>{
   const reviews = item.reviews ?? []
@@ -282,4 +303,87 @@ export const topRatedProducts = ()=>{
       reviewCount:(item.reviews ?? []).length
     }))
   return data
+}
+
+export const finalPriceofProduct = (id)=>{
+
+id = Number(id)
+if(!Number.isInteger(id) || id<0){
+  return {error:"Please sent correct id"}
+}
+const data = getProductById(id)
+if(!data){
+   return {error:'Product not found'}
+}
+return {
+  name:data.name,
+  finalPrice:data.price-(data.price*(data.discount ?? 0)/100)
+}
+}
+
+export const getReviewOfProduct = (id) => {
+    id = Number(id);
+
+    if (!Number.isInteger(id) || id <= 0) {
+        return { error: "Please send a valid id" };
+    }
+
+    const data = getProductById(id);
+
+    if (!data) {
+        return { error: "No product found with this id" };
+    }
+
+    const reviews = data.reviews ?? [];
+
+    return {
+        reviews,
+        totalRatings: reviews.length,
+        avgRating: reviews.length
+            ? reviews.reduce((sum, item) => sum + item.rating, 0) / reviews.length
+            : 0
+    };
+};
+
+export const getRattingSummaryOfProduct = (id)=>{
+  id = Number(id)
+  if(!Number.isInteger(id) || id<=0){
+
+    return {error:'Please send correct form of id'}
+  }
+  const data = getProductById(id)
+  if(!data){
+    return {error:'Product not found'}
+  }
+  const reviews = data.reviews ?? []
+  const breakdown = reviews.reduce((acc,item)=>{
+    acc[item.rating] = (acc[item.rating] ?? 0) + 1
+    return acc
+  },{1:0,2:0,3:0,4:0,5:0})
+  return {
+    totalRatings:reviews.length,
+    avgRating:reviews.length ? Number((reviews.reduce((sum,item)=>sum+item.rating,0)/reviews.length).toFixed(2)) : 0,
+    breakdown
+  }
+}
+
+export const updateProductStock = (id , change)=>{
+   id= Number(id)
+   if(!Number.isInteger(id) || id<=0){
+     return {error:'Please give a valid id'}
+   }
+   change = Number(change)
+   if(!Number.isInteger(change) || change ===0){
+    return {error:'Change in stock should be Number and not 0'}
+   }
+   const data = getProductById(id)
+   if(!data){
+    return {error:'Product not found'}
+   }
+   const newStock = (data.stock ?? 0) + change
+   if(newStock<0){
+    return {error:'Insufficient stock'}
+   }
+   data.stock = newStock
+   return data
 }

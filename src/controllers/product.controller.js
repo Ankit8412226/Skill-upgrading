@@ -454,3 +454,95 @@ export const profitMargin = (req,res)=>{
       data:data
     })
 }
+
+export const inventoryValue = (req,res)=>{
+    const data = ProductService.inventoryValue()
+    if(data.error){
+      return res.status(404).json({
+        success:false,
+        message:data.error
+      })
+    }
+    return res.status(200).json({
+      success:true,
+      message:'Inventory value fetched successfully',
+      data:data
+    })
+}
+
+export const topRatedProducts = (req,res)=>{
+    const data = ProductService.topRatedProducts()
+    return res.status(200).json({
+      success:true,
+      message:'Top rated products fetched successfully',
+      count:data.length,
+      data:data
+    })
+}
+
+export const finalPriceofProduct = (req,res)=>{
+    const {id} = req.params
+    const data = ProductService.finalPriceofProduct(id)
+    if(data.error === 'Product not found'){
+      return res.status(404).json({
+        success:false,
+        message:data.error
+      })
+    }
+    if(data.error){
+      return res.status(400).json({
+        success:false,
+        message:data.error
+      })
+    }
+    return res.status(200).json({
+      success:true,
+      message:'Final price fetched successfully',
+      data:data
+    })
+}
+
+export const getReviewOfProduct = (req,res)=>{
+    const {id} = req.params
+    const data = ProductService.getReviewOfProduct(id)
+    if(data.error === 'No product found with this id'){
+      return res.status(404).json({
+        success:false,
+        message:data.error
+      })
+    }
+    if(data.error){
+      return res.status(400).json({
+        success:false,
+        message:data.error
+      })
+    }
+    return res.status(200).json({
+      success:true,
+      message:'Product reviews fetched successfully',
+      data:data
+    })
+}
+
+export const updateProductStock = (req,res)=>{
+    const {id} = req.params
+    const {change} = req.body ?? {}
+    const data = ProductService.updateProductStock(id,change)
+    if(data.error === 'Product not found'){
+      return res.status(404).json({
+        success:false,
+        message:data.error
+      })
+    }
+    if(data.error){
+      return res.status(400).json({
+        success:false,
+        message:data.error
+      })
+    }
+    return res.status(200).json({
+      success:true,
+      message:'Product stock updated successfully',
+      data:data
+    })
+}
