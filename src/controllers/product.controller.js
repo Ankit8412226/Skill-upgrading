@@ -546,3 +546,53 @@ export const updateProductStock = (req,res)=>{
       data:data
     })
 }
+
+export const getRattingSummaryOfProduct = (req,res)=>{
+    const {id} = req.params
+    const data = ProductService.getRattingSummaryOfProduct(id)
+    if(data.error === 'Product not found'){
+      return res.status(404).json({
+        success:false,
+        message:data.error
+      })
+    }
+    if(data.error){
+      return res.status(400).json({
+        success:false,
+        message:data.error
+      })
+    }
+    return res.status(200).json({
+      success:true,
+      message:'Rating summary fetched successfully',
+      data:data
+    })
+}
+
+export const addProductReview = (req,res)=>{
+    const {id} = req.params
+    const data = ProductService.addProductReview(id,req.body)
+    if(data.error === 'Product not found' || data.error === 'Customer not found'){
+      return res.status(404).json({
+        success:false,
+        message:data.error
+      })
+    }
+    if(data.error === 'Customer has already reviewed this product'){
+      return res.status(409).json({
+        success:false,
+        message:data.error
+      })
+    }
+    if(data.error){
+      return res.status(400).json({
+        success:false,
+        message:data.error
+      })
+    }
+    return res.status(201).json({
+      success:true,
+      message:'Review added successfully',
+      data:data
+    })
+}

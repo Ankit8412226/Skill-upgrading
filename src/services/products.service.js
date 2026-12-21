@@ -387,3 +387,34 @@ export const updateProductStock = (id , change)=>{
    data.stock = newStock
    return data
 }
+
+export const addProductReview = (id,query)=>{
+  id = Number(id)
+  if(!Number.isInteger(id) || id<=0){
+    return {error:'Please send a valid id'}
+  }
+  const {customerId,rating,comment} = query ?? {}
+  if(!Number.isInteger(customerId) || customerId<=0){
+    return {error:'customerId should be a valid number'}
+  }
+  if(!Number.isInteger(rating) || rating<1 || rating>5){
+    return {error:'Rating should be a whole number between 1 and 5'}
+  }
+  if(comment !== undefined && typeof comment !== 'string'){
+    return {error:'Comment should be a string'}
+  }
+  const data = getProductById(id)
+  if(!data){
+    return {error:'Product not found'}
+  }
+  if(!db.customers.some((item)=>item.id===customerId)){
+    return {error:'Customer not found'}
+  }
+  data.reviews = data.reviews ?? []
+  if(data.reviews.some((item)=>item.customerId===customerId)){
+    return {error:'Customer has already reviewed this product'}
+  }
+  const review = {customerId,rating,comment:comment?.trim()}
+  data.reviews.push(review)
+  return review
+}
