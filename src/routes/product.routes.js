@@ -47,6 +47,8 @@ router.route('/:id/reviews')
       .post(productcontroller.addProductReview)
 router.route('/:id/rating-summary')
       .get(productcontroller.getRattingSummaryOfProduct)
+router.route('/:id/supplier')
+      .get(productcontroller.getProductSupplier)
 router.route('/:id/stock')
       .patch(productcontroller.updateProductStock)
 

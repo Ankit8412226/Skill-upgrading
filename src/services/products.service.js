@@ -418,3 +418,19 @@ export const addProductReview = (id,query)=>{
   data.reviews.push(review)
   return review
 }
+
+export const getProductSupplier = (id)=>{
+  id = Number(id)
+  if(!Number.isInteger(id) || id<=0){
+    return {error:'Please send a valid id'}
+  }
+  const data = getProductById(id)
+  if(!data){
+    return {error:'Product not found'}
+  }
+  const supplier = db.suppliers.find((item)=>item.id===data.supplierId)
+  if(!supplier){
+    return {error:'Supplier not found for this product'}
+  }
+  return supplier
+}

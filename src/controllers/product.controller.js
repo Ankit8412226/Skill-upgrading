@@ -596,3 +596,25 @@ export const addProductReview = (req,res)=>{
       data:data
     })
 }
+
+export const getProductSupplier = (req,res)=>{
+    const {id} = req.params
+    const data = ProductService.getProductSupplier(id)
+    if(data.error === 'Product not found' || data.error === 'Supplier not found for this product'){
+      return res.status(404).json({
+        success:false,
+        message:data.error
+      })
+    }
+    if(data.error){
+      return res.status(400).json({
+        success:false,
+        message:data.error
+      })
+    }
+    return res.status(200).json({
+      success:true,
+      message:'Product supplier fetched successfully',
+      data:data
+    })
+}
