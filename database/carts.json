@@ -1,0 +1,41 @@
+[
+  {
+    "customerId": 201,
+    "items": [
+      {
+        "productId": 1,
+        "quantity": 1
+      },
+      {
+        "productId": 9,
+        "quantity": 2
+      }
+    ]
+  },
+  {
+    "customerId": 202,
+    "items": [
+      {
+        "productId": 2,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "customerId": 203,
+    "items": [
+      {
+        "productId": 6,
+        "quantity": 2
+      },
+      {
+        "productId": 3,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "customerId": 205,
+    "items": []
+  }
+]

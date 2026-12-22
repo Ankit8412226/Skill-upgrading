@@ -1,4 +1,5 @@
 import * as customerService from "../services/customers.service.js";
+import * as orderService from "../services/orders.service.js";
 
 export const getAllCustomers = (req,res)=>{
   const data = customerService.getAllCustomers(req.query)
@@ -177,6 +178,29 @@ export const removeFromWishlist = (req,res)=>{
   return res.status(200).json({
     success:true,
     message:'Product removed from wishlist successfully',
+    data:data
+  })
+}
+
+export const getOrderOfcustomer = (req,res)=>{
+  const {id} = req.params
+  const data = orderService.getOrderOfcustomer(id)
+  if(data.error === ' Customer with this id does not exist '){
+    return res.status(404).json({
+      success:false,
+      message:data.error
+    })
+  }
+  if(data.error){
+    return res.status(400).json({
+      success:false,
+      message:data.error
+    })
+  }
+  return res.status(200).json({
+    success:true,
+    message:'Customer orders fetched successfully',
+    count:data.length,
     data:data
   })
 }
