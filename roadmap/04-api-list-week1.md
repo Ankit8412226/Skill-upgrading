@@ -135,4 +135,4 @@ Naya data: `database/variants.json` (id, productId, sku, color, size, price, sto
 
 ---
 Week 1 total: 6 + 13 + 12 + 15 + 15 + 13 + 17 = 91.
-Har din ke baad "evaluate day N" bolna. Week 2 ki detailed list (Days 8-14) mai Week 1 khatam hone par bana dunga, taaki jo tumne Week 1 me design badla ho wo usme aa jaye.
+Har din ke baad "evaluate day N" bolna. Week 2 ki detailed list `06-api-list-week2.md` me hai.

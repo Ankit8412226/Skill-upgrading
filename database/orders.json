@@ -14,6 +14,7 @@
         "unitPrice": 1500
       }
     ],
+    "total": 98000,
     "status": "delivered",
     "payment": {
       "method": "UPI",
@@ -31,6 +32,7 @@
         "unitPrice": 75000
       }
     ],
+    "total": 75000,
     "status": "pending",
     "payment": {
       "method": "COD",
@@ -53,6 +55,7 @@
         "unitPrice": 12000
       }
     ],
+    "total": 48000,
     "status": "delivered",
     "payment": {
       "method": "CARD",
@@ -70,6 +73,7 @@
         "unitPrice": 18000
       }
     ],
+    "total": 36000,
     "status": "cancelled",
     "payment": {
       "method": "UPI",
@@ -92,6 +96,7 @@
         "unitPrice": 12000
       }
     ],
+    "total": 19500,
     "status": "shipped",
     "payment": {
       "method": "UPI",
@@ -109,6 +114,7 @@
         "unitPrice": 55000
       }
     ],
+    "total": 55000,
     "status": "delivered",
     "payment": {
       "method": "CARD",

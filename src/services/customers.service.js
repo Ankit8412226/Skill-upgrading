@@ -147,3 +147,19 @@ export const removeFromWishlist = (id,productId)=>{
   data.wishlist.splice(index,1)
   return {customerId:data.id,removedProductId:productId,wishlist:data.wishlist}
 }
+
+export const addWalletToCustomer = (id , query)=>{
+  const { amount } = query ?? {}
+  const data = getCustomerById(id)
+  if(data.error){
+    return data
+  }
+  if(typeof amount !== "number" || !Number.isFinite(amount) || amount<=0){
+    return {error:"Amount should be a number greater than 0"}
+  }
+  if(data.isActive === false){
+    return {error:"Customer is inactive"}
+  }
+  data.wallet = Number((data.wallet + amount).toFixed(2))
+  return {customerId:data.id , wallet:data.wallet}
+}

@@ -1,4 +1,5 @@
 import * as ProductService from "../services/products.service.js";
+import * as variantService from "../services/variants.service.js";
 
 export const getAllProduct = (req,res)=>{
   const data = ProductService.getAllProduct()
@@ -615,6 +616,57 @@ export const getProductSupplier = (req,res)=>{
     return res.status(200).json({
       success:true,
       message:'Product supplier fetched successfully',
+      data:data
+    })
+}
+
+export const getVariantsOfProduct = (req,res)=>{
+    const {id} = req.params
+    const data = variantService.getVariantsOfProduct(id)
+    if(data.error === 'Product not found'){
+      return res.status(404).json({
+        success:false,
+        message:data.error
+      })
+    }
+    if(data.error){
+      return res.status(400).json({
+        success:false,
+        message:data.error
+      })
+    }
+    return res.status(200).json({
+      success:true,
+      message:'Product variants fetched successfully',
+      count:data.length,
+      data:data
+    })
+}
+
+export const addVariant = (req,res)=>{
+    const {id} = req.params
+    const data = variantService.addVariant(id,req.body)
+    if(data.error === 'Product not found'){
+      return res.status(404).json({
+        success:false,
+        message:data.error
+      })
+    }
+    if(data.error === 'SKU already exists'){
+      return res.status(409).json({
+        success:false,
+        message:data.error
+      })
+    }
+    if(data.error){
+      return res.status(400).json({
+        success:false,
+        message:data.error
+      })
+    }
+    return res.status(201).json({
+      success:true,
+      message:'Variant created successfully',
       data:data
     })
 }

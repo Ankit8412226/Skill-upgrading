@@ -204,3 +204,25 @@ export const getOrderOfcustomer = (req,res)=>{
     data:data
   })
 }
+
+export const addWalletToCustomer = (req,res)=>{
+  const {id} = req.params
+  const data = customerService.addWalletToCustomer(id,req.body)
+  if(data.error === 'Customer not found'){
+    return res.status(404).json({
+      success:false,
+      message:data.error
+    })
+  }
+  if(data.error){
+    return res.status(400).json({
+      success:false,
+      message:data.error
+    })
+  }
+  return res.status(200).json({
+    success:true,
+    message:'Wallet updated successfully',
+    data:data
+  })
+}

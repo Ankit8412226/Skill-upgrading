@@ -99,3 +99,25 @@ Naya data: `database/variants.json` (Day 7 par bana dunga).
 2. Controller me `req` se data lo, validate karo, service call karo, status code do.
 3. Route me jodo (fixed routes `/:id` se pehle).
 4. curl se hit karo: sahi input, galat input, missing id.
+
+## Week 2 (Days 8-14, #92 se #171)
+Rule wahi hai: URL ka pehla shabd file decide karta hai. Naye resources ki files (routes, controller, service) us din ke shuru me banani hain.
+
+| # | API | Files |
+|---|---|---|
+| 92-98 | /customers/:id/addresses... | customer.* (service `db.addresses` padhegi) |
+| 99-100 | /addresses, /addresses/stats | address.* (nayi files) |
+| 101 | GET /health | server.js me ya health.* |
+| 102-113 | /reviews... | review.* (nayi files) |
+| 114 | GET /products/:id/reviews/stats | product.* |
+| 115 | GET /customers/:id/reviews | customer.* |
+| 116-133, 135 | /reports/... | report.* (nayi files) |
+| 134 | GET /products/text-search | product.* (`/:id` se pehle) |
+| 136-150 | /returns... | return.* (nayi files) |
+| 151 | GET /orders/:id/returns | order.* |
+| 152 | GET /customers/:id/returns | customer.* |
+| 153 | GET /products/:id/returns | product.* |
+| 154-158, 165-171 | /inventory/... | inventory.* (nayi files) |
+| 159-160, 164 | /products/:id/movements, stock-history, reorder-level | product.* |
+Naya data: `addresses.json` (Day 8), `reviews.json` (Day 9), `returns.json` (Day 12), `inventory-movements.json` (Day 13). Mai ye aur skeleton files us din bana dunga.
+

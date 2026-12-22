@@ -1,4 +1,5 @@
 import db, { orders } from "../../database/index.js";
+import { validateCoupon } from "./coupons.service.js";
 
 
 export const getAllOrder = ()=>{
@@ -121,4 +122,125 @@ export const getOrdersInrange =(status , from , to)=>{
   }
  const data = db.orders.filter((item)=>item.createdAt >= from && item.createdAt <= to && item.status===status)
  return data
+}
+
+export const updateOrderStatus = (id)=>{
+  const order = getOrderById(id)
+  if(order.error){
+    return order
+  }
+  if(order.status === "pending"){
+    order.status = "shipped"
+    return order
+  }
+  if(order.status === "shipped"){
+    order.status = "delivered"
+    return order
+  }
+  return {error:`Order is already ${order.status}`}
+}
+
+export const cancelOrder = (id)=>{
+  const order = getOrderById(id)
+  if(order.error){
+    return order
+  }
+  if(order.status !== "pending" && order.status !== "shipped"){
+    return {error:`Order cannot be cancelled, it is already ${order.status}`}
+  }
+  order.items.forEach((item)=>{
+    const product = db.products.find((p)=>p.id === item.productId)
+    if(product){
+      product.stock = (product.stock ?? 0) + item.quantity
+    }
+  })
+  if(order.payment.status === "paid"){
+    order.payment.status = "refunded"
+    if(order.payment.method === "WALLET"){
+      const customer = db.customers.find((c)=>c.id === order.customerId)
+      if(customer){
+        customer.wallet += order.total
+      }
+    }
+  }
+  order.status = "cancelled"
+  return order
+}
+
+export const applyCouponToOrder = (id , code)=>{
+  const order = getOrderById(id)
+  if(order.error){
+    return order
+  }
+  if(order.status !== "pending"){
+    return {error:"Coupon can only be applied to a pending order"}
+  }
+  if(order.payment.status !== "pending"){
+    return {error:"Coupon cannot be applied after payment"}
+  }
+  if(order.couponCode){
+    return {error:"Coupon already applied to this order"}
+  }
+  const result = validateCoupon({code , orderAmount:order.total})
+  if(result.error){
+    return result
+  }
+  order.couponCode = result.code
+  order.discount = result.discount
+  order.total = result.finalAmount
+  return order
+}
+
+export const payWithWallet = (id)=>{
+  const order = getOrderById(id)
+  if(order.error){
+    return order
+  }
+  if(order.status === "cancelled"){
+    return {error:"Cancelled order cannot be paid"}
+  }
+  if(order.payment.status !== "pending"){
+    return {error:`Order payment is already ${order.payment.status}`}
+  }
+  const customer = db.customers.find((c)=>c.id === order.customerId)
+  if(!customer){
+    return {error:"No customer with this id found"}
+  }
+  if(customer.wallet < order.total){
+    return {error:"Insufficient wallet balance"}
+  }
+  customer.wallet = Number((customer.wallet - order.total).toFixed(2))
+  order.payment.method = "WALLET"
+  order.payment.status = "paid"
+  return {order , walletBalance:customer.wallet}
+}
+
+export const getOrderStats = ()=>{
+  const byStatus = db.orders.reduce((acc,item)=>{
+    acc[item.status] = (acc[item.status] ?? 0) + 1
+    return acc
+  },{pending:0,shipped:0,delivered:0,cancelled:0})
+  const revenue = db.orders.filter((item)=>item.status !== "cancelled").reduce((sum,item)=>sum + item.total,0)
+  return {
+    totalOrders:db.orders.length,
+    revenue:Number(revenue.toFixed(2)),
+    byStatus
+  }
+}
+
+export const getTopOrderedProducts = (n)=>{
+  const totals = db.orders.filter((item)=>item.status !== "cancelled").flatMap((item)=>item.items).reduce((acc,item)=>{
+    acc[item.productId] = {
+      productId:item.productId,
+      quantity:(acc[item.productId]?.quantity ?? 0) + item.quantity,
+      revenue:(acc[item.productId]?.revenue ?? 0) + item.unitPrice*item.quantity
+    }
+    return acc
+  },{})
+  return Object.values(totals).sort((a,b)=>b.quantity - a.quantity).slice(0,n).map((item)=>({
+    productId:item.productId,
+    name:db.products.find((p)=>p.id === item.productId)?.name ?? null,
+    quantity:item.quantity,
+    revenue:Number(item.revenue.toFixed(2))
+  }))
 }
