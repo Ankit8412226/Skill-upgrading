@@ -1,11 +1,11 @@
-# API List: Week 2 (Days 8-14, 80 APIs)
+# API List: Week 2 (Days 9-15, 80 APIs)
 
-Week 1 ke 91 ke baad ye #92 se shuru hoti hain. Week 2 ke 80 APIs me Day 10 (Mongo migration) aur Day 14 (revision) me koi nayi API nahi hai.
+Week 1 ke 91 ke baad ye #92 se shuru hoti hain. Week 2 ke 80 APIs me Day 11 (Mongo migration) aur Day 15 (revision) me koi nayi API nahi hai.
 Common rules wahi hain jo Week 1 me the: response `{ success, message, data }`, 200/201/400/404/409, fixed routes `/:id` se PEHLE.
-Naya rule: Day 8 ke baad validation zod se, aur errors global error handler se (`AppError`). Service se `{error}` return karna band, `throw new AppError(message, status)` karna.
+Naya rule: Day 9 ke baad validation zod se, aur errors global error handler se (`AppError`). Service se `{error}` return karna band, `throw new AppError(message, status)` karna.
 
 ---
-## Day 8: Middleware + Addresses (10)
+## Day 9: Middleware + Addresses (10)
 Middleware (endpoint nahi): request logger, 404 handler, global error handler, `AppError`, async wrapper, zod validate middleware. Week 1 ke manual typeof checks ko zod schema se badlo (products, brands, suppliers, customers).
 Naya data: `database/addresses.json` (id, customerId, label, line1, city, pincode, isDefault).
 | # | Method | Path | Kya karti hai | Status |
@@ -19,10 +19,10 @@ Naya data: `database/addresses.json` (id, customerId, label, line1, city, pincod
 | 98 | DELETE | /customers/:id/addresses/:addressId | delete. Default tha to pehla bacha hua default ban jaye | 200, 404 |
 | 99 | GET | /addresses?city=&pincode= | sab customers ke addresses ka search | 200, 400 |
 | 100 | GET | /addresses/stats | city ke hisaab se count `{ Delhi: 2, ... }` | 200 |
-| 101 | GET | /health | `{ status, uptime, time }` (load balancer ke liye, Day 28 me kaam aayega) | 200 |
+| 101 | GET | /health | `{ status, uptime, time }` (load balancer ke liye, Day 29 me kaam aayega) | 200 |
 
 ---
-## Day 9: Repository pattern + persistence + Reviews (14)
+## Day 10: Repository pattern + persistence + Reviews (14)
 Persistence (endpoint nahi): har resource ke liye repository (`findAll`, `findById`, `create`, `update`, `remove`), JSON file me atomic write (temp file likho, phir rename), taaki restart par data na jaye.
 Naya data: `database/reviews.json` (id, productId, customerId, rating, comment, status, helpful[], isVerified, createdAt). Products ke andar jo purane `reviews` hain unhe isme migrate karo, aur Day 4 ki `GET/POST /products/:id/reviews` is naye data se chalao.
 | # | Method | Path | Kya karti hai | Status |
@@ -43,7 +43,7 @@ Naya data: `database/reviews.json` (id, productId, customerId, rating, comment, 
 | 115 | GET | /customers/:id/reviews | customer ke apne reviews | 200, 404 |
 
 ---
-## Day 10: MongoDB + Mongoose migration (0 nayi API)
+## Day 11: MongoDB + Mongoose migration (0 nayi API)
 Koi nayi API nahi. Setup aur steps `02-mongodb.md` me hain.
 Migration ke baad Week 1 ki har API dobara hit karo. Checklist:
 - Products (1-31): CRUD, queries, listing engine, categories.
@@ -53,7 +53,7 @@ Migration ke baad Week 1 ki har API dobara hit karo. Checklist:
 Controllers `async/await` ho jayenge, repository ke andar sirf Mongoose rahega, service ka logic nahi badlega.
 
 ---
-## Day 11: Mongo advanced + Reports (20)
+## Day 12: Mongo advanced + Reports (20)
 Concepts: `$group`, `$match`, `$lookup`, `$unwind`, `$project`, `$sort`, index, text index, `explain()`, transaction (order create me stock ghatana aur order banana ek saath).
 Sab reports `GET` hain aur `from` aur `to` (`YYYY-MM-DD`) optional hain, galat date par 400.
 | # | Method | Path | Kya karti hai | Status |
@@ -80,7 +80,7 @@ Sab reports `GET` hain aur `from` aur `to` (`YYYY-MM-DD`) optional hain, galat d
 | 135 | GET | /reports/dashboard-summary | revenue, orders, customers, low stock, pending returns ek response me | 200 |
 
 ---
-## Day 12: Returns and refunds (18)
+## Day 13: Returns and refunds (18)
 Naya data: `database/returns.json` (id, orderId, customerId, items[{productId, quantity, reason}], status, refundAmount, notes[], createdAt).
 Status flow: `requested -> approved -> received -> refunded`, ya `requested -> rejected`. Galat transition par 409.
 | # | Method | Path | Kya karti hai | Status |
@@ -105,7 +105,7 @@ Status flow: `requested -> approved -> received -> refunded`, ya `requested -> r
 | 153 | GET | /products/:id/returns | us product ke returns | 200, 404 |
 
 ---
-## Day 13: Inventory movements (18)
+## Day 14: Inventory movements (18)
 Naya data: `database/inventory-movements.json` (id, productId, type, quantity, balanceAfter, reason, reference, createdAt). `type` = `in`, `out`, `adjust`, `sale`, `return`, `reserve`, `release`.
 Ab jo bhi stock badle wo ek movement bane: order create se `sale`, cancel aur return se `return`, Day 4 ka `PATCH /products/:id/stock` se `adjust`. Isse purane code me bhi movement likhne ka kaam jodna hai.
 | # | Method | Path | Kya karti hai | Status |
@@ -130,15 +130,15 @@ Ab jo bhi stock badle wo ek movement bane: order create se `sale`, cancel aur re
 | 171 | GET | /inventory/reserved | abhi kitna stock reserved hai | 200 |
 
 ---
-## Day 14: REVISION DAY (0 nayi API)
+## Day 15: REVISION DAY (0 nayi API)
 Koi naya endpoint nahi. Ye din sirf code pakka karne ke liye hai.
 1. Week 1 ki 5 APIs bina dekhe dobara likho, phir purane code se milao: stock PATCH, create order, checkout, brand update, wishlist delete.
 2. `supertest` se orders aur cart ke tests: sahi input, galat id, khali body, stock kam, duplicate.
 3. Apni baar-baar wali galtiyon ki list banao aur ek-ek karke code me dhundho: `const` ko dobara assign karna, missing field pe crash, apne aap se duplicate check, response ke baad `return` bhoolna.
 4. Zubaani samjhao: route, controller aur service ki layering; delete pe 409 kyun; `unitPrice` client se kyun nahi; transaction kab chahiye.
 5. Ek Mongo query pe `explain()` chalao aur index lagake dikhao.
-6. Mai Week 2 ka poora code evaluate karunga aur Days 8-14 tick honge.
+6. Mai Week 2 ka poora code evaluate karunga aur Days 9-15 tick honge.
 
 ---
 Week 2 total: 10 + 14 + 0 + 20 + 18 + 18 + 0 = 80. API #171 tak (91 + 80).
-Day 15 (Shipments aur Invoices, 20 APIs) Week 3 me hai. Uski detailed list Week 2 khatam hone par.
+Day 16 (Shipments aur Invoices, 20 APIs) Week 3 me hai. Uski detailed list Week 2 khatam hone par.

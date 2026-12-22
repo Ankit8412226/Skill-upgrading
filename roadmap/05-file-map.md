@@ -100,7 +100,7 @@ Naya data: `database/variants.json` (Day 7 par bana dunga).
 3. Route me jodo (fixed routes `/:id` se pehle).
 4. curl se hit karo: sahi input, galat input, missing id.
 
-## Week 2 (Days 8-14, #92 se #171)
+## Week 2 (Days 9-15, #92 se #171)
 Rule wahi hai: URL ka pehla shabd file decide karta hai. Naye resources ki files (routes, controller, service) us din ke shuru me banani hain.
 
 | # | API | Files |
@@ -119,5 +119,5 @@ Rule wahi hai: URL ka pehla shabd file decide karta hai. Naye resources ki files
 | 153 | GET /products/:id/returns | product.* |
 | 154-158, 165-171 | /inventory/... | inventory.* (nayi files) |
 | 159-160, 164 | /products/:id/movements, stock-history, reorder-level | product.* |
-Naya data: `addresses.json` (Day 8), `reviews.json` (Day 9), `returns.json` (Day 12), `inventory-movements.json` (Day 13). Mai ye aur skeleton files us din bana dunga.
+Naya data: `addresses.json` (Day 9), `reviews.json` (Day 10), `returns.json` (Day 13), `inventory-movements.json` (Day 14). Mai ye aur skeleton files us din bana dunga.
 

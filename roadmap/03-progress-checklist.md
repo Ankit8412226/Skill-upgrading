@@ -9,14 +9,14 @@ API counter: 91 / 500
 - [x] Day 5
 - [x] Day 6
 - [x] Day 7
-- [ ] Day 8
+- [ ] Day 8 (revision: 07-revision-week1-concepts.md)
 - [ ] Day 9
 - [ ] Day 10
 - [ ] Day 11
 - [ ] Day 12
 - [ ] Day 13
-- [ ] Day 14 (revision day)
-- [ ] Day 15
+- [ ] Day 14
+- [ ] Day 15 (revision day)
 - [ ] Day 16
 - [ ] Day 17
 - [ ] Day 18
@@ -33,3 +33,4 @@ API counter: 91 / 500
 - [ ] Day 29
 - [ ] Day 30
 - [ ] Day 31
+- [ ] Day 32
